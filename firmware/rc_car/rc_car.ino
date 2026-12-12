@@ -1,5 +1,6 @@
 /*
   Робот-автомобіль з віддаленим керуванням на ESP32-S3-CAM (HW-679)
+  Версія: 2026-12-08 (мотор A справа, INVERT_A = true)
 
   Що робить:
     - піднімає Wi-Fi точку доступу (адреса 192.168.4.1)
@@ -37,7 +38,7 @@ const char* AP_PASS = "rccar1234";  // мінімум 8 символів, змі
 #define B_IN1 39   // BIN1
 #define B_IN2 38   // BIN2
 
-const bool INVERT_A = false;  // true, якщо мотор A крутиться у зворотний бік
+const bool INVERT_A = true;   // true, якщо мотор A крутиться у зворотний бік
 const bool INVERT_B = false;  // те саме для мотора B
 
 const int PWM_FREQ = 20000;   // 20 кГц (поза чутним діапазоном)
@@ -93,10 +94,11 @@ static void driveMotor(int in1, int in2, int speed, bool invert) {
 
 // throttle: вперед/назад, turn: вправо/вліво (обидва -100..100)
 static void setDrive(int throttle, int turn) {
+  // Мотор A (AO1/AO2) стоїть справа, мотор B (BO1/BO2) зліва
   int left = constrain(throttle + turn, -100, 100);
   int right = constrain(throttle - turn, -100, 100);
-  driveMotor(A_IN1, A_IN2, left, INVERT_A);
-  driveMotor(B_IN1, B_IN2, right, INVERT_B);
+  driveMotor(A_IN1, A_IN2, right, INVERT_A);
+  driveMotor(B_IN1, B_IN2, left, INVERT_B);
 }
 
 // ===================== Веб-сторінка =====================

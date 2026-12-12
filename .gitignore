@@ -5,3 +5,4 @@ fp-info-cache
 *.bak
 _autosave-*
 ~*
+firmware/rc_car/build/
